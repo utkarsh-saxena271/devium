@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next"
+import Banner from "@/components/Banner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://devium.utkrsh.online"),
@@ -40,7 +41,7 @@ export default function RootLayout({
     <html lang="en" >
       <body className="antialiased bg-black text-zinc-300 selection:text-zinc-950 selection:bg-zinc-50">
         <div className="min-h-screen flex flex-col">
-        
+        <Banner/>
         <Navbar/>
         {children}
         <Footer/>

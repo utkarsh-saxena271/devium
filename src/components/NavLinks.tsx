@@ -2,6 +2,7 @@
 import { BsGithub, BsList, BsStarFill, BsX } from "react-icons/bs";
 import Link from "next/link";
 import { useState } from "react";
+import { MoveUpRight } from "lucide-react";
 
 export default function NavLinks({ stars }: { stars: number }) {
   const [open, setOpen] = useState(false);
@@ -18,6 +19,14 @@ export default function NavLinks({ stars }: { stars: number }) {
         </Link>
         <Link href="/devlogs" className="cursor-pointer hover:text-zinc-200 hover:scale-105 transition-all ease-in-out duration-150">
           Devlogs
+        </Link>
+        <Link href='https://devium-builds.utkrsh.online/' target="_blank" 
+        className="cursor-pointer flex items-center justify-center gap-1 border border-zinc-600/60 px-3 py-1 rounded-md hover:text-zinc-200 hover:border-zinc-300/50 group transition-color ease-in-out duration-150">
+        Devium Builds
+        <MoveUpRight
+            size={14}
+            className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
         </Link>
         <Link 
           href="https://github.com/utkarsh-saxena271/devium" 
@@ -55,6 +64,10 @@ export default function NavLinks({ stars }: { stars: number }) {
           >
             Devlogs
           </Link>
+          <Link href='https://devium-builds.utkrsh.online/' target="_blank" 
+        className="border border-zinc-600/60 rounded-sm hover:border-zinc-300/50 px-3 py-1 cursor-pointer hover:text-zinc-200 transition-all ease-in-out duration-150">
+        devium-builds
+        </Link>
           <Link 
             href="https://github.com/utkarsh-saxena271/devium" 
             onClick={closeMenu}
