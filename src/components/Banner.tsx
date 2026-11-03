@@ -49,10 +49,7 @@ export default function Banner() {
         >
           {/* <span aria-hidden>🚀</span> */}
           <span>
-            Devium is about to level up.{" "}
-            <span className="text-neutral-400 group-hover:text-neutral-200">
-              Launching Nov 1
-            </span>
+            Devium Builds is Live
           </span>
           <MoveUpRight
             size={14}
