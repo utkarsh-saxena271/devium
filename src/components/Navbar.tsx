@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NavLinks from "./NavLinks";
+import SearchPalette from "./Search/SearchPalette";
 
 
 
@@ -26,7 +27,10 @@ export default async function Navbar(){
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-3 border-b border-b-zinc-400/40 backdrop-blur-lg">
       <Link href='/' className="cursor-pointer text-3xl font-thin tracking-wide text-white hover:text-zinc-400 text-shadow-zinc-300/40 text-shadow-xs">Devium</Link>
-      <NavLinks stars = {stars}/>
+      <div className="flex items-center gap-3 sm:gap-5">
+        <SearchPalette />
+        <NavLinks stars = {stars}/>
+      </div>
     </nav>
   );
 };
