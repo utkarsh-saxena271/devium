@@ -1,6 +1,6 @@
 import SideBar from "@/components/Devlogs/SideBar"
 import DevlogsPageTransition from "@/components/Devlogs/DevlogsPageTransition"
-import { getDevlogsTree } from "@/lib/devlogs"
+import { getDevlogsTreeFromSource } from "@/lib/content/navigation"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default function DevlogsLayout({ children }: { children: React.ReactNode }) {
-  const tree = getDevlogsTree()
+  const tree = getDevlogsTreeFromSource()
 
   return (
     <div className="min-h-screen w-screen bg-zinc-900 flex">

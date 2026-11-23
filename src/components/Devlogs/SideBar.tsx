@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useMemo } from "react";
 import { ChevronRight, Menu, X, FileText } from "lucide-react";
-import type { DevlogsTree } from "@/lib/devlogs";
+import type { DevlogsTree } from "@/lib/content/types";
 
 interface SideBarProps {
   tree: DevlogsTree;
@@ -213,7 +213,7 @@ export default function SideBar({ tree }: SideBarProps) {
 // import { usePathname } from "next/navigation";
 // import { useState, useMemo } from "react";
 // import { ChevronRight, Menu, X, FileText } from "lucide-react";
-// import type { DevlogsTree } from "@/lib/devlogs";
+// import type { DevlogsTree } from "@/lib/content/types";
 
 // interface SideBarProps {
 //   tree: DevlogsTree;
