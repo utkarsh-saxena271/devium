@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useMemo } from "react";
 import { ChevronRight, Menu, X, FileText } from "lucide-react";
-import type { LearnNode } from "@/lib/learn";
+import type { LearnNode } from "@/lib/content/types";
 
 interface SideBarProps {
   tree: LearnNode[];

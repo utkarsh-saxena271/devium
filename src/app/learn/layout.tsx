@@ -1,6 +1,6 @@
 import SideBar from "@/components/Learn/Sidebar"
 import LearnPageTransition from "@/components/Learn/LearnPageTransition"
-import { getLearnTree } from "@/lib/learn"
+import { getLearnTreeFromSource } from "@/lib/content/navigation"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default function LearnLayout({ children }: { children: React.ReactNode }) {
-  const tree = getLearnTree()
+  const tree = getLearnTreeFromSource()
 
   return (
     <div className="min-h-screen flex bg-zinc-900">
