@@ -1,3 +1,9 @@
+---
+title: "21 February, 2026"
+description: "Docker layers, networks and volumes, compiler design basics, stacks, and four LeetCode problems."
+date: "2026-02-21"
+tags: ["devlog"]
+---
 import Image from 'next/image'
 import netwol from '../../../../../public/feb-devlogs/net-wol.png'
 import volume from '../../../../../public/feb-devlogs/volume.png'
@@ -61,8 +67,8 @@ Now let us understand using the dockerfile we have made earlier, assume we build
 ### Network and Volumes in Docker
 These are the concepts that become important when you have multiple containers running on your host machine and want to persist data across container restarts or make the containers communicate with each other.
 
-<div className='w-full h-full flex items-center justify-center my-3'>
-<Image src={netwol} alt='network and volume' className='w-[75%] h-[75%] object-cover rounded-2xl my-3'/>
+<div className='w-full flex items-center justify-center my-3'>
+<Image src={netwol} alt='network and volume' className='w-[75%] h-auto max-w-full object-contain rounded-2xl my-3'/>
 </div>
 
 #### Volumes
@@ -79,8 +85,8 @@ docker volume create volume_database
 docker run -v volume_database:/data/db -p 27017:27017 mongo
 ```
 what we have done in the second command is, we mounted the data directory of the mongo container to the volume , so now the volume and the container data will be in sync, and even if you kill the container, the data will persist and can be used whenever you restart the container using the above command.
-<div className='w-full h-full flex items-center justify-center my-3'>
-<Image src={volume} alt='volume' className='w-[75%] h-[75%] object-cover rounded-2xl my-3'/>
+<div className='w-full flex items-center justify-center my-3'>
+<Image src={volume} alt='volume' className='w-[75%] h-auto max-w-full object-contain rounded-2xl my-3'/>
 </div>
 ---
 
@@ -131,8 +137,8 @@ docker run -d -p 3000:3000 --name backend --network node_network node_app
 ```
 
 And, done! We successfully connected our app container with the mongo db container.
-<div className='w-full h-full flex items-center justify-center my-3'>
-<Image src={final} alt='final' className='w-[75%] h-[75%] object-cover rounded-2xl my-3'/>
+<div className='w-full flex items-center justify-center my-3'>
+<Image src={final} alt='final' className='w-[75%] h-auto max-w-full object-contain rounded-2xl my-3'/>
 </div>
 
 ---
