@@ -323,3 +323,13 @@ Sitemap is generated from the filtered Fumadocs source:
 Status: both Learn and Devlogs URLs are generated from the filtered source. Devlogs includes year, month, and date pages; Learn includes its article pages. The old `index.mdx` files are no longer emitted as fake URLs, section-root duplicates are filtered out, and entries are sorted by URL.
 
 Article metadata comes from frontmatter instead of path-derived assumptions.
+
+## Formatting and pre-commit hooks
+
+- Prettier `3` formats code, config, README, and `docs/*.md` using `.prettierrc.json`.
+- `.prettierignore` protects `src/content/**`, `docs/updates/**`, generated output (`.next/`, `.source/`, etc.), `public/`, `package-lock.json`, `next-env.d.ts`, and gitignored `.github/modernize/` runtime hooks. Published article bodies and historical logs are never rewritten by the formatter.
+- `eslint-config-prettier/flat` is the last entry in `eslint.config.mjs`, disabling ESLint rules that conflict with Prettier. `eslint-plugin-prettier` and `lint-staged` are intentionally not used.
+- `npm run format` writes formatting, `npm run format:check` verifies it, and `npm run typecheck` runs `tsc --noEmit`.
+- Husky `9` installs hooks on local `npm install` via `prepare: "husky || true"`. The `|| true` guard keeps installs working in environments without `.git`.
+- `.husky/pre-commit` runs `npm run format:check`, `npm run lint`, and `npm run typecheck`. It does not run a production build on every commit.
+- Husky is a local guard only; there is no GitHub Actions CI workflow in this branch.

@@ -20,7 +20,7 @@ Read these files before starting any task:
 3. `docs/ARCHITECTURE.md`
 4. `docs/ROADMAP.md`
 5. `docs/CHANGELOG.md`
-6. The latest dated file in `docs/updates/` (currently `docs/updates/2026-11-23.md`)
+6. The latest dated file in `docs/updates/` (currently `docs/updates/2026-12-29.md`)
 
 Then inspect the relevant source files. Do not rely on memory from a previous session.
 
@@ -54,15 +54,18 @@ These rules are permanent project requirements.
 A task is only “completed” after the relevant checks have been run and recorded. Expected checks include:
 
 - `npm run build`
+- `npm run format:check`
 - `npm run lint`
-- `npx tsc --noEmit`
+- `npm run typecheck`
 - Manual route checks when routing, navigation, search, or MDX rendering changes
 
 If a check cannot be run, say so explicitly in the update log and `ROADMAP.md`.
 
 ## Current initiative
 
-The completed initiative was the **headless Fumadocs content revamp** on branch `devium-revamp`. All phases are implemented and verified. The root `README.md` is the public-facing quick start and content authoring guide; this directory remains the detailed source of truth for agents.
+The completed initiative was the **headless Fumadocs content revamp** on branch `devium-revamp` (10 granular commits, pushed to `origin/devium-revamp`, not yet merged into `main`). The root `README.md` is the public-facing quick start and content authoring guide; this directory remains the detailed source of truth for agents.
+
+The active tooling initiative is **Husky + Prettier** on branch `chore/husky-prettier`, branched from `devium-revamp`. It is implemented and verified locally in 4 granular commits, unpushed, and awaiting merge into `devium-revamp` before the launch-day merge of `devium-revamp` into `main`.
 
 Settled constraints from that initiative:
 

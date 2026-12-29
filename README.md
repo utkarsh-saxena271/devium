@@ -49,7 +49,7 @@ Nested folders become both sidebar folders and URL segments. Keep their casing e
 - `rehype-pretty-code` + `shiki` with the `one-dark-pro` theme
 - `lucide-react` and `react-icons`
 - Vercel Analytics
-- ESLint `9`
+- ESLint `9`, Prettier `3`, `eslint-config-prettier`, and Husky `9`
 
 ## Run locally
 
@@ -63,13 +63,15 @@ Open <http://localhost:3000>.
 Other commands:
 
 ```bash
-npm run build    # production build
-npm start        # serve a production build
-npm run lint     # ESLint
-npx tsc --noEmit # TypeScript check
+npm run build        # production build
+npm start            # serve a production build
+npm run lint         # ESLint
+npm run typecheck    # TypeScript check
+npm run format       # format files with Prettier
+npm run format:check # verify formatting without writing
 ```
 
-`npm install` runs `fumadocs-mdx postinstall`, which generates the `.source/` files used by the app. They are ignored by Git and regenerated automatically.
+`npm install` runs `fumadocs-mdx postinstall`, which generates the `.source/` files used by the app, and `prepare`, which installs the local Husky git hook. Both generated output and `.husky/_/` are ignored by Git.
 
 ## Project structure
 
@@ -229,6 +231,30 @@ Content is compiled at build time. New or edited pages appear after a rebuild/re
 7. The TOC uses the heading data Fumadocs generates from the MDX body.
 8. `src/app/sitemap.ts` uses the filtered source, so drafts and fake `/index` URLs are never emitted.
 
+## Formatting and pre-commit hooks
+
+Prettier formats code, configs, `README.md`, and `docs/*.md` with the settings in `.prettierrc.json`.
+
+`.prettierignore` intentionally excludes:
+
+- `src/content/**` — published MDX article bodies
+- `docs/updates/**` — historical work logs
+- generated output: `.next/`, `.source/`, `out/`, `build/`, `coverage/`, `.vercel/`, `node_modules/`, `next-env.d.ts`
+- `package-lock.json` and `public/`
+- gitignored local runtime hooks under `.github/modernize/`
+
+`eslint-config-prettier/flat` is the last entry in `eslint.config.mjs` so ESLint does not fight Prettier. There is no `eslint-plugin-prettier` or `lint-staged`.
+
+Husky installs a local `pre-commit` hook through `prepare: "husky || true"`. Every commit runs:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+```
+
+A production build is intentionally not part of the hook. Husky only runs locally; GitHub and Vercel do not enforce these checks unless CI is added later.
+
 ## Contributing
 
 Contributions are welcome: fixes, UI improvements, new Learn content, devlogs, and documentation.
@@ -238,7 +264,7 @@ When adding content:
 1. Create the MDX file in the correct section/folder.
 2. Add complete frontmatter.
 3. Keep existing URLs and casing stable.
-4. Run `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
+4. Run `npm run format:check`, `npm run lint`, `npm run typecheck`, and `npm run build`.
 5. For AI agents, follow `AGENTS.md` and `docs/README.md`; work logs go in `docs/updates/YYYY-MM-DD.md`.
 
 For architecture, decisions, roadmap, and handoff details, start with [`docs/README.md`](docs/README.md).
