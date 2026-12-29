@@ -53,6 +53,7 @@ src/
       [...slug]/page.tsx           Source-backed Learn article route
       [...slug]/loading.tsx
     api/search/route.ts            Headless Fumadocs search endpoint
+    api/og/route.tsx               Dynamic OG/Twitter share image endpoint
   components/
     Navbar.tsx                     Sticky navbar; fetches GitHub stars
     NavLinks.tsx                   Desktop/mobile navigation links
@@ -71,6 +72,7 @@ src/
     learn/                         MDX content in nested roadmap structure
   lib/
     content/                       Fumadocs source, navigation, TOC, types
+    og.tsx                         Shared 1200x630 share-card renderer
   mdx-components.tsx               Existing custom MDX component styling
 source.config.ts                   Fumadocs config
 next.config.mjs                    ESM Next config with createMDX()
@@ -99,6 +101,7 @@ docs/                              Permanent project handoff documentation
 - Prettier owns formatting; ESLint owns code rules; `eslint-config-prettier/flat` disables conflicting ESLint rules.
 - Never format `src/content/**` or `docs/updates/**`; published article bodies and historical logs stay untouched.
 - Husky's `pre-commit` hook checks `format:check`, `lint`, and `typecheck`. It is a local guard, not CI.
+- Share images are generated dynamically from frontmatter via `/api/og`; never add static per-article OG image files or broken `/og-image.png` references.
 
 ## Key architectural decisions
 
@@ -117,4 +120,4 @@ These decisions are settled and should not be revisited without a new user reque
 
 ## Current branch
 
-`devium-revamp`, now containing the 10 headless Fumadocs migration commits plus the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357` (15 commits ahead of `main`). `origin/devium-revamp` is still at `e699556`; the merge commit has not been pushed. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.
+`feat/dynamic-og-images`, created from `devium-revamp` for dynamic share images. `devium-revamp` contains the 10 headless Fumadocs migration commits plus the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357` and docs commit `3eb8fc4`; `origin/devium-revamp` is still at `e699556`. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.

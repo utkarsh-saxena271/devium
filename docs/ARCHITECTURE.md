@@ -324,6 +324,19 @@ Status: both Learn and Devlogs URLs are generated from the filtered source. Devl
 
 Article metadata comes from frontmatter instead of path-derived assumptions.
 
+## Open Graph and Twitter share images
+
+Share cards are generated dynamically at 1200×630 with `ImageResponse` from `next/og`; no new dependencies were added.
+
+- `src/lib/og.tsx` provides `renderOgImage({ title, description, section, date })` with Devium's black/zinc palette, a `DEVIUM` wordmark, a section badge, adaptive title sizing, text clamping for long frontmatter, and a domain footer. It uses Satori-compatible inline styles and flexbox only.
+- `src/app/api/og/route.tsx` runs on the Node.js runtime, reads `section` and `slug` from the query string, and looks up the page via `getSectionPage()` from the same filtered Fumadocs loader used by routes, search, and sitemap. Devlog date pages use the same `Devlog — <formatted date>` title and formatted `date` line as page metadata. Unknown or draft pages fall back to the default Devium card.
+- `src/app/layout.tsx` sets `/api/og` as the site-wide `openGraph.images` and `twitter.images` default, replacing the previously broken `/og-image.png` reference (that file did not exist in `public/`).
+- Learn and Devlogs `generateMetadata()` set `openGraph.images` and `twitter.images` to `/api/og?section=learn|devlogs&slug=<encoded slug>`, so every article and Devlog index gets its own card without per-page image files or metadata edits.
+
+File-based `opengraph-image.tsx` / `twitter-image.tsx` routes are intentionally **not** used: Next.js rejects metadata image files inside catch-all `[...slug]` segments (`Catch-all must be the last part of the URL`), and `runtime` cannot be re-exported from another file. A single `/api/og` handler driven by the Fumadocs source keeps one implementation for the home page, landing pages, and all article URLs.
+
+Because content is compiled at build time, each `/api/og?...` URL produces a stable cached PNG; new or edited content appears after rebuild/redeploy.
+
 ## Formatting and pre-commit hooks
 
 - Prettier `3` formats code, config, README, and `docs/*.md` using `.prettierrc.json`.

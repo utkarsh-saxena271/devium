@@ -34,6 +34,7 @@ Nested folders become both sidebar folders and URL segments. Keep their casing e
 ### Shared features
 
 - One navbar command-palette search across Devlogs and Learn (`Cmd/Ctrl + K`)
+- Dynamic Open Graph / Twitter share cards per page, generated from frontmatter
 - Source-backed sidebars, metadata, table of contents, and sitemap
 - Draft previewing in development; drafts are hidden in production
 - Existing dark Devium UI with no Fumadocs UI components or stylesheet
@@ -83,6 +84,7 @@ src/
     devlogs/                  Devlogs landing page + [...slug] article route
     learn/                    Learn landing page + [...slug] article route
     api/search/route.ts       Fumadocs search endpoint
+    api/og/route.tsx          Dynamic OG/Twitter image endpoint
     sitemap.ts                Source-backed sitemap
   components/
     Devlogs/SideBar.tsx       Devlogs sidebar UI
@@ -97,6 +99,7 @@ src/
     navigation.ts             Adapters for the existing sidebars
     toc.ts                    Heading filter for the TOC
     types.ts                  Section constants and shared types
+  lib/og.tsx                  Shared 1200x630 share-card renderer
   mdx-components.tsx          Devium's MDX component styling
 source.config.ts              Content collection, schema, and MDX options
 next.config.mjs               Next.js + createMDX() wrapper
@@ -230,6 +233,18 @@ Content is compiled at build time. New or edited pages appear after a rebuild/re
 6. `/api/search` uses the same filtered source, and the navbar palette queries it for results from both sections.
 7. The TOC uses the heading data Fumadocs generates from the MDX body.
 8. `src/app/sitemap.ts` uses the filtered source, so drafts and fake `/index` URLs are never emitted.
+9. `src/app/api/og/route.tsx` renders a 1200×630 PNG from the same source using frontmatter title, description, and date; metadata points `og:image` and `twitter:image` at `/api/og?section=...&slug=...` (or plain `/api/og` for site-wide pages).
+
+## Share images (Open Graph)
+
+Every page gets a dynamic 1200×630 PNG for link previews on X, Discord, LinkedIn, and other platforms.
+
+- `src/lib/og.tsx` renders the card with `ImageResponse` from `next/og` using Devium's black/zinc palette.
+- `src/app/api/og/route.tsx` reads `section` and `slug` query parameters, looks up the page through the same filtered Fumadocs loader, and renders its frontmatter title, description, section badge, and formatted date.
+- `src/app/layout.tsx` sets `/api/og` as the site-wide default; Learn and Devlogs `generateMetadata()` point to `/api/og?section=learn|devlogs&slug=...` for each article.
+- No per-article image files or manual metadata edits are needed. New content gets a card automatically after a rebuild/redeploy.
+
+Check locally with `npm run dev` or `npm run build && npm start`, then open `/api/og`, `/api/og?section=learn&slug=Roadmaps/Web-Development/roadmap`, or `/api/og?section=devlogs&slug=2026/02/21`.
 
 ## Formatting and pre-commit hooks
 

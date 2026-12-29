@@ -26,6 +26,26 @@ Chronological record of meaningful project changes. Always update this after ver
 - `format:check`, `lint`, `typecheck`, and direct execution of `.husky/pre-commit` passed.
 - Merged `chore/husky-prettier` into `devium-revamp` as `ff84357` (merge commit), preserving all 4 granular commits. Post-merge `format:check`, `lint`, and `typecheck` passed; the merge commit is not pushed.
 
+### Dynamic OG images (`feat/dynamic-og-images`)
+
+#### Added
+
+- `src/lib/og.tsx` with a shared 1200×630 `ImageResponse` renderer using Devium's black/zinc palette, section badge, adaptive title sizing, text clamping, and domain footer.
+- `src/app/api/og/route.tsx` rendering frontmatter-driven PNG cards for Learn articles, Devlogs, and a site-wide default, backed by the filtered Fumadocs source.
+- Article-specific `openGraph.images` and `twitter.images` in Learn and Devlogs `generateMetadata()`.
+
+#### Changed
+
+- `src/app/layout.tsx` now sets `/api/og` as the default OG/Twitter image instead of the nonexistent `/og-image.png`.
+- Root `README.md` and `docs/` document the dynamic share-image system and the Next.js catch-all constraint that led to the `/api/og` design.
+
+#### Notes
+
+- No `opengraph-image.tsx`/`twitter-image.tsx` files in catch-all routes: Next.js rejects metadata image files inside `[...slug]` segments and does not recognize re-exported `runtime`.
+- No new dependencies; `next/og` is built into Next.js 16.1.1.
+- 4 granular commits on `feat/dynamic-og-images`, authored by `utkarsh-saxena271 <utkarshsaxena271@gmail.com>` with no AI co-author trailer; unpushed.
+- `format:check`, `lint`, `typecheck`, `build`, meta-tag checks, and 1200×630 PNG responses all passed.
+
 ## 2026-11-23
 
 ### Added
