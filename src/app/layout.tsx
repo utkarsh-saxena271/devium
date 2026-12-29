@@ -20,13 +20,20 @@ export const metadata: Metadata = {
     title: "Devium — Learn Development Through Real Experiences",
     description:
       "Open-source developer learning platform with daily devlogs, learning roadmaps, and real code.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/api/og",
+        width: 1200,
+        height: 630,
+        alt: "Devium — Learn Development Through Real Experiences",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@404not_utkarsh",
     creator: "@404not_utkarsh",
-    images: ["/og-image.png"],
+    images: ["/api/og"],
   },
   robots: { index: true, follow: true },
 };

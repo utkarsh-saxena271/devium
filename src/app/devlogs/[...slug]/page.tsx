@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { title, description, date, tags } = page.data;
   const pageTitle = date && slug.length === 3 ? `Devlog — ${formatDate(date)}` : title;
   const url = page.url;
+  const ogImage = `/api/og?section=devlogs&slug=${encodeURIComponent(slug.join("/"))}`;
 
   return {
     title: pageTitle,
@@ -61,11 +62,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       type: "article",
       ...(date ? { publishedTime: date } : {}),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: pageTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${pageTitle} | Devium`,
       description,
+      images: [ogImage],
     },
   };
 }
