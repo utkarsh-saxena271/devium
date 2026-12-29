@@ -26,14 +26,14 @@ Then inspect the relevant source files. Do not rely on memory from a previous se
 
 ## Documentation map
 
-| File | Purpose |
-| --- | --- |
-| `PROJECT_CONTEXT.md` | Project overview, stack, structure, conventions, constraints, and key decisions |
-| `ARCHITECTURE.md` | Current and target application architecture, including content, routing, sidebars, search, MDX, and caching |
-| `ROADMAP.md` | Planned, in-progress, completed, and pending work, plus known issues |
-| `CHANGELOG.md` | Chronological record of meaningful project changes |
-| `updates/README.md` | Rules for work-session update logs |
-| `updates/YYYY-MM-DD.md` | Detailed record of each work session |
+| File                    | Purpose                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `PROJECT_CONTEXT.md`    | Project overview, stack, structure, conventions, constraints, and key decisions                             |
+| `ARCHITECTURE.md`       | Current and target application architecture, including content, routing, sidebars, search, MDX, and caching |
+| `ROADMAP.md`            | Planned, in-progress, completed, and pending work, plus known issues                                        |
+| `CHANGELOG.md`          | Chronological record of meaningful project changes                                                          |
+| `updates/README.md`     | Rules for work-session update logs                                                                          |
+| `updates/YYYY-MM-DD.md` | Detailed record of each work session                                                                        |
 
 ## Mandatory agent workflow
 

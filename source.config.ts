@@ -8,7 +8,10 @@ export const content = defineDocs({
     schema: z.object({
       title: z.string().min(1),
       description: z.string().min(1),
-      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+      date: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .optional(),
       updatedAt: z.string().optional(),
       tags: z.array(z.string()).optional(),
       draft: z.boolean().optional(),

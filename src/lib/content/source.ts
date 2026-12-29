@@ -1,8 +1,4 @@
-import {
-  loader,
-  update,
-  type InferPageType,
-} from "fumadocs-core/source";
+import { loader, update, type InferPageType } from "fumadocs-core/source";
 import { content } from "@/source";
 import type { Section } from "./types";
 
@@ -13,11 +9,7 @@ const baseSource = content.toFumadocsSource();
 const filteredSource =
   process.env.NODE_ENV === "production"
     ? update(baseSource)
-        .files((files) =>
-          files.filter(
-            (file) => file.type !== "page" || file.data.draft !== true
-          )
-        )
+        .files((files) => files.filter((file) => file.type !== "page" || file.data.draft !== true))
         .build()
     : baseSource;
 
@@ -32,17 +24,12 @@ export function getSectionPages(section: Section): ContentPage[] {
   return source.getPages().filter((page) => page.slugs[0] === section);
 }
 
-export function getSectionParams(
-  section: Section
-): { slug: string[] }[] {
+export function getSectionParams(section: Section): { slug: string[] }[] {
   return getSectionPages(section).map((page) => ({
     slug: page.slugs.slice(1),
   }));
 }
 
-export function getSectionPage(
-  section: Section,
-  slug: string[]
-): ContentPage | undefined {
+export function getSectionPage(section: Section, slug: string[]): ContentPage | undefined {
   return source.getPage([section, ...slug]);
 }

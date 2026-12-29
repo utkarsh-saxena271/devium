@@ -6,7 +6,7 @@ interface ArticleTocOptions {
 
 export function getArticleToc(
   toc: TOCItemType[] = [],
-  { includeH1 = false }: ArticleTocOptions = {}
+  { includeH1 = false }: ArticleTocOptions = {},
 ): TOCItemType[] {
   const minDepth = includeH1 ? 1 : 2;
 

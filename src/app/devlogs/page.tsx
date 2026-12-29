@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Montserrat, Roboto } from "next/font/google"
+import { Montserrat, Roboto } from "next/font/google";
 
 export const metadata: Metadata = {
   title: "Devlogs",
@@ -8,20 +8,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/devlogs" },
 };
 
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700"] })
-const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500"] })
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700"] });
+const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500"] });
 
 type Section =
   | {
-      type: "list"
-      title: string
-      items: string[]
+      type: "list";
+      title: string;
+      items: string[];
     }
   | {
-      type: "text"
-      title: string
-      content: string
-    }
+      type: "text";
+      title: string;
+      content: string;
+    };
 
 const sections: Section[] = [
   {
@@ -62,13 +62,12 @@ const sections: Section[] = [
       "Shipping real projects",
     ],
   },
-]
+];
 
 const Devlogs = () => {
   return (
     <main className="min-h-screen px-8 py-20 bg-zinc-950 text-zinc-100">
       <div className="max-w-4xl mx-auto space-y-16">
-
         {/* Heading */}
         <div className="space-y-4">
           <h1
@@ -76,22 +75,15 @@ const Devlogs = () => {
           >
             Devlogs
           </h1>
-          <p
-            className={`text-lg md:text-xl text-zinc-400 max-w-2xl ${roboto.className}`}
-          >
+          <p className={`text-lg md:text-xl text-zinc-400 max-w-2xl ${roboto.className}`}>
             Daily logs of building, learning, and figuring things out.
           </p>
         </div>
 
         {/* Sections */}
         {sections.map((section) => (
-          <div
-            key={section.title}
-            className="pl-6 border-l border-zinc-700 space-y-4"
-          >
-            <h2 className={`text-2xl font-semibold ${montserrat.className}`}>
-              {section.title}
-            </h2>
+          <div key={section.title} className="pl-6 border-l border-zinc-700 space-y-4">
+            <h2 className={`text-2xl font-semibold ${montserrat.className}`}>{section.title}</h2>
 
             {section.type === "list" ? (
               <ul
@@ -102,9 +94,7 @@ const Devlogs = () => {
                 ))}
               </ul>
             ) : (
-              <p
-                className={`text-zinc-300 text-lg leading-relaxed ${roboto.className}`}
-              >
+              <p className={`text-zinc-300 text-lg leading-relaxed ${roboto.className}`}>
                 {section.content}
               </p>
             )}
@@ -115,10 +105,9 @@ const Devlogs = () => {
         <div className={`text-zinc-400 text-base ${roboto.className}`}>
           Pick a date from the sidebar to start reading →
         </div>
-
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default Devlogs
+export default Devlogs;

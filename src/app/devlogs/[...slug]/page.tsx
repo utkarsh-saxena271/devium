@@ -33,26 +33,21 @@ function formatDate(date: string): string {
 }
 
 function shellClassName(slug: string[]): string {
-  return slug.length === 3
-    ? "py-12 px-5 max-w-5xl mx-auto"
-    : "px-6 py-12 max-w-5xl mx-auto";
+  return slug.length === 3 ? "py-12 px-5 max-w-5xl mx-auto" : "px-6 py-12 max-w-5xl mx-auto";
 }
 
 export function generateStaticParams() {
   return getSectionParams(DEVLOGS_SECTION);
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = getDevlogsPage(slug);
 
   if (!page) return {};
 
   const { title, description, date, tags } = page.data;
-  const pageTitle =
-    date && slug.length === 3 ? `Devlog — ${formatDate(date)}` : title;
+  const pageTitle = date && slug.length === 3 ? `Devlog — ${formatDate(date)}` : title;
   const url = page.url;
 
   return {

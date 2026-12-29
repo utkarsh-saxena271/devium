@@ -12,9 +12,7 @@ function hasQueryCondition(value) {
   if (!value || typeof value !== "object") return false;
   if ("query" in value) return true;
   return Object.values(value).some((item) =>
-    Array.isArray(item)
-      ? item.some(hasQueryCondition)
-      : hasQueryCondition(item)
+    Array.isArray(item) ? item.some(hasQueryCondition) : hasQueryCondition(item),
   );
 }
 
@@ -23,8 +21,8 @@ const config = await withMDX(nextConfig);
 if (config.turbopack?.rules) {
   config.turbopack.rules = Object.fromEntries(
     Object.entries(config.turbopack.rules).filter(
-      ([, rule]) => !hasQueryCondition(rule?.condition)
-    )
+      ([, rule]) => !hasQueryCondition(rule?.condition),
+    ),
   );
 }
 

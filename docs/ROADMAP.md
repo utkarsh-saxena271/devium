@@ -8,17 +8,17 @@ The goal is to improve content architecture, search, sidebars, metadata, and TOC
 
 ## Work status
 
-| Phase | Status |
-| --- | --- |
-| Phase 0 — Documentation and handoff system | Completed |
+| Phase                                       | Status                 |
+| ------------------------------------------- | ---------------------- |
+| Phase 0 — Documentation and handoff system  | Completed              |
 | Phase 1 — Dependencies and MDX build plugin | Completed and verified |
-| Phase 2 — Frontmatter | Completed and verified |
-| Phase 3 — Source layer | Completed and verified |
-| Phase 4 — Learn migration | Completed and verified |
-| Phase 5 — Devlogs migration | Completed and verified |
-| Phase 6 — Search | Completed and verified |
-| Phase 7 — Table of contents | Completed and verified |
-| Phase 8 — Sitemap and cleanup | Completed and verified |
+| Phase 2 — Frontmatter                       | Completed and verified |
+| Phase 3 — Source layer                      | Completed and verified |
+| Phase 4 — Learn migration                   | Completed and verified |
+| Phase 5 — Devlogs migration                 | Completed and verified |
+| Phase 6 — Search                            | Completed and verified |
+| Phase 7 — Table of contents                 | Completed and verified |
+| Phase 8 — Sitemap and cleanup               | Completed and verified |
 
 ## Completed
 

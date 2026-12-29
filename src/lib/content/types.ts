@@ -30,10 +30,7 @@ export type DevlogsTree = {
   }[];
 }[];
 
-export function relativePathFromUrl(
-  url: string,
-  section: Section
-): string | null {
+export function relativePathFromUrl(url: string, section: Section): string | null {
   const prefix = `/${section}`;
 
   if (url === prefix) return "";

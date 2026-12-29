@@ -29,8 +29,7 @@
   }
 }
 
-
-@keyframes opc{
+@keyframes opc {
   0% {
     opacity: 0;
   }
@@ -39,11 +38,11 @@
   }
 }
 
-@keyframes hiden{
+@keyframes hiden {
   0% {
     opacity: 1;
   }
-  80%{
+  80% {
     opacity: 1;
   }
   100% {
@@ -51,11 +50,10 @@
   }
 }
 .animate-opc {
-  animation: opc 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards ;
+  animation: opc 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 .animate-hiden {
   animation: hiden 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-
 }
 
 .animate-line-h {

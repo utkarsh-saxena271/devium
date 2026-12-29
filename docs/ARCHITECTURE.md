@@ -123,14 +123,14 @@ Content is compiled during install/development/build. New pages require a rebuil
 
 ### Baseline routes
 
-| Route | Implementation |
-| --- | --- |
-| `/devlogs` | `src/app/devlogs/page.tsx` landing page |
-| `/devlogs/[year]` | Dynamic import of `src/content/devlogs/[year].mdx` |
-| `/devlogs/[year]/[month]` | Dynamic import of `src/content/devlogs/[year]/[month].mdx` |
-| `/devlogs/[year]/[month]/[date]` | Dynamic import of dated MDX file |
-| `/learn` | `src/app/learn/page.tsx` landing page |
-| `/learn/[...slug]` | Dynamic import of nested MDX file |
+| Route                            | Implementation                                             |
+| -------------------------------- | ---------------------------------------------------------- |
+| `/devlogs`                       | `src/app/devlogs/page.tsx` landing page                    |
+| `/devlogs/[year]`                | Dynamic import of `src/content/devlogs/[year].mdx`         |
+| `/devlogs/[year]/[month]`        | Dynamic import of `src/content/devlogs/[year]/[month].mdx` |
+| `/devlogs/[year]/[month]/[date]` | Dynamic import of dated MDX file                           |
+| `/learn`                         | `src/app/learn/page.tsx` landing page                      |
+| `/learn/[...slug]`               | Dynamic import of nested MDX file                          |
 
 Current dynamic routes use:
 
@@ -141,13 +141,13 @@ Current dynamic routes use:
 
 ### Target routes
 
-| Route | Implementation |
-| --- | --- |
-| `/learn` | Existing landing page, unchanged |
-| `/learn/[...slug]` | `source.getPage(['learn', ...slug])`, render `page.data.body` |
-| `/devlogs` | Existing landing page, unchanged |
+| Route                | Implementation                                                  |
+| -------------------- | --------------------------------------------------------------- |
+| `/learn`             | Existing landing page, unchanged                                |
+| `/learn/[...slug]`   | `source.getPage(['learn', ...slug])`, render `page.data.body`   |
+| `/devlogs`           | Existing landing page, unchanged                                |
 | `/devlogs/[...slug]` | `source.getPage(['devlogs', ...slug])`, render `page.data.body` |
-| `/api/search` | Fumadocs `createFromSource()` endpoint |
+| `/api/search`        | Fumadocs `createFromSource()` endpoint                          |
 
 Each migrated catch-all route:
 
@@ -220,7 +220,7 @@ No content search existed.
 Search is headless and single-index:
 
 ```ts
-createFromSource(source, { language: "english" })
+createFromSource(source, { language: "english" });
 ```
 
 - `src/app/api/search/route.ts` exports the generated `GET` handler on the Node.js runtime.
@@ -249,7 +249,7 @@ Command palette behavior:
 `next.config.ts` wraps Next with `@next/mdx` and configures:
 
 ```ts
-rehypePlugins: [["rehype-pretty-code", { theme: "one-dark-pro" }]]
+rehypePlugins: [["rehype-pretty-code", { theme: "one-dark-pro" }]];
 ```
 
 `src/mdx-components.tsx` overrides:

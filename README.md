@@ -167,14 +167,14 @@ draft: false
 ---
 ```
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `title` | Yes | Page/sidebar label and metadata title. Must be a non-empty string. |
-| `description` | Yes | Used for SEO metadata and search results. Must be a non-empty string. |
-| `date` | No | `YYYY-MM-DD`. Include it on devlog date pages. It drives the formatted Devlog metadata title and Open Graph published time. |
-| `tags` | No | Array of strings. Used as metadata keywords. |
-| `updatedAt` | No | Accepted by the schema. Not currently rendered anywhere. |
-| `draft` | No | `true` keeps the page visible in development but removes it from production routes, sidebars, search, and sitemap. |
+| Field         | Required | Meaning                                                                                                                     |
+| ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | Yes      | Page/sidebar label and metadata title. Must be a non-empty string.                                                          |
+| `description` | Yes      | Used for SEO metadata and search results. Must be a non-empty string.                                                       |
+| `date`        | No       | `YYYY-MM-DD`. Include it on devlog date pages. It drives the formatted Devlog metadata title and Open Graph published time. |
+| `tags`        | No       | Array of strings. Used as metadata keywords.                                                                                |
+| `updatedAt`   | No       | Accepted by the schema. Not currently rendered anywhere.                                                                    |
+| `draft`       | No       | `true` keeps the page visible in development but removes it from production routes, sidebars, search, and sitemap.          |
 
 The schema is defined in `source.config.ts`. A missing `title`/`description` or a malformed `date` fails the build.
 
@@ -197,7 +197,7 @@ Some text with a <Link href="/learn">link back to Learn</Link>.
 npm run dev
 ```
 
-import screenshot from '../../../../../public/example/screenshot.png'
+import screenshot from "../../../../../public/example/screenshot.png";
 
 <Image
   src={screenshot}

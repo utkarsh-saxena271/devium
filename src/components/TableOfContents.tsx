@@ -19,10 +19,7 @@ export default function TableOfContents({ items }: { items: TOCItemType[] }) {
         const id = itemId(item);
         return { id, element: id ? document.getElementById(id) : null };
       })
-      .filter(
-        (item): item is { id: string; element: HTMLElement } =>
-          item.element !== null
-      );
+      .filter((item): item is { id: string; element: HTMLElement } => item.element !== null);
 
     if (headings.length === 0) return;
 
@@ -65,8 +62,7 @@ export default function TableOfContents({ items }: { items: TOCItemType[] }) {
       if (container) {
         const containerTop = container.getBoundingClientRect().top;
         const headingTop = heading.getBoundingClientRect().top;
-        const top =
-          container.scrollTop + headingTop - containerTop - ANCHOR_OFFSET;
+        const top = container.scrollTop + headingTop - containerTop - ANCHOR_OFFSET;
 
         container.scrollTo({ top, behavior: "smooth" });
       } else {
@@ -76,7 +72,7 @@ export default function TableOfContents({ items }: { items: TOCItemType[] }) {
       setActiveId(id);
       window.history.pushState(null, "", item.url);
     },
-    []
+    [],
   );
 
   if (items.length === 0) return null;
@@ -98,11 +94,7 @@ export default function TableOfContents({ items }: { items: TOCItemType[] }) {
                 aria-current={active ? "location" : undefined}
                 className={`-ml-px block border-l border-transparent py-1 text-sm leading-snug transition-colors hover:bg-zinc-800/60 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 ${
                   item.depth === 3 ? "pl-6" : "pl-3"
-                } ${
-                  active
-                    ? "border-zinc-300 text-zinc-100"
-                    : "text-slate-400"
-                }`}
+                } ${active ? "border-zinc-300 text-zinc-100" : "text-slate-400"}`}
               >
                 {item.title}
               </a>

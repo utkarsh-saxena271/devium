@@ -94,10 +94,7 @@ function toLearnNode(node: Node): LearnNode[] {
 }
 
 export function getLearnTreeFromSource(): LearnNode[] {
-  const learnFolder = findSectionFolder(
-    source.getPageTree(),
-    LEARN_SECTION
-  );
+  const learnFolder = findSectionFolder(source.getPageTree(), LEARN_SECTION);
 
   if (!learnFolder) return [];
 
@@ -105,10 +102,7 @@ export function getLearnTreeFromSource(): LearnNode[] {
 }
 
 export function getDevlogsTreeFromSource(): DevlogsTree {
-  const devlogsFolder = findSectionFolder(
-    source.getPageTree(),
-    DEVLOGS_SECTION
-  );
+  const devlogsFolder = findSectionFolder(source.getPageTree(), DEVLOGS_SECTION);
 
   if (!devlogsFolder) return [];
 
@@ -136,12 +130,7 @@ export function getDevlogsTreeFromSource(): DevlogsTree {
     return created;
   }
 
-  function ensureDate(
-    year: string,
-    month: string,
-    date: string,
-    title: string
-  ): DevlogsDate {
+  function ensureDate(year: string, month: string, date: string, title: string): DevlogsDate {
     const key = `${year}/${month}/${date}`;
     const existing = dates.get(key);
     if (existing) return existing;

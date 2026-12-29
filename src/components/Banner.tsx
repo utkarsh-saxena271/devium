@@ -48,9 +48,7 @@ export default function Banner() {
           className="group inline-flex items-center gap-1.5 font-medium outline-none focus-visible:underline"
         >
           {/* <span aria-hidden>🚀</span> */}
-          <span>
-            Devium Builds is Live
-          </span>
+          <span>Devium Builds is Live</span>
           <MoveUpRight
             size={14}
             className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
