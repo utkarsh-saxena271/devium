@@ -23,9 +23,7 @@ export function generateStaticParams() {
   return getSectionParams(LEARN_SECTION);
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = getLearnPage(slug);
 

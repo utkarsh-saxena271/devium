@@ -1,14 +1,14 @@
-import SideBar from "@/components/Learn/Sidebar"
-import LearnPageTransition from "@/components/Learn/LearnPageTransition"
-import { getLearnTreeFromSource } from "@/lib/content/navigation"
-import { Metadata } from "next"
+import SideBar from "@/components/Learn/Sidebar";
+import LearnPageTransition from "@/components/Learn/LearnPageTransition";
+import { getLearnTreeFromSource } from "@/lib/content/navigation";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Devium | Learn",
-}
+};
 
 export default function LearnLayout({ children }: { children: React.ReactNode }) {
-  const tree = getLearnTreeFromSource()
+  const tree = getLearnTreeFromSource();
 
   return (
     <div className="min-h-screen flex bg-zinc-900">
@@ -17,5 +17,5 @@ export default function LearnLayout({ children }: { children: React.ReactNode })
         <LearnPageTransition>{children}</LearnPageTransition>
       </main>
     </div>
-  )
+  );
 }

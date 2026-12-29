@@ -1,17 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getSectionPages } from "@/lib/content/source";
-import {
-  DEVLOGS_SECTION,
-  LEARN_SECTION,
-  type Section,
-} from "@/lib/content/types";
+import { DEVLOGS_SECTION, LEARN_SECTION, type Section } from "@/lib/content/types";
 
 const BASE = "https://devium.utkrsh.online";
 
 function getSectionEntries(
   section: Section,
   changeFrequency: "weekly" | "monthly",
-  priority: number
+  priority: number,
 ): MetadataRoute.Sitemap {
   return getSectionPages(section)
     .filter((page) => page.url !== `/${section}`)

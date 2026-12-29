@@ -15,11 +15,11 @@ export default function HomePage() {
   return (
     <div className="min-h-screen min-w-screen bg-zinc-950">
       <Container>
-        <Hero/>
-        <WhatIsDevium/>
-        <OpenSource/>
+        <Hero />
+        <WhatIsDevium />
+        <OpenSource />
       </Container>
     </div>
-  )
+  );
 }
 // border-l border-r border-slate-600/30

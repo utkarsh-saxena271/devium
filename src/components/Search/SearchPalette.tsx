@@ -25,11 +25,8 @@ export default function SearchPalette() {
   const wasOpenRef = useRef(false);
 
   const results = useMemo(
-    () =>
-      (data?.items ?? []).flatMap((item) =>
-        item.type === "table" ? [] : [item]
-      ),
-    [data]
+    () => (data?.items ?? []).flatMap((item) => (item.type === "table" ? [] : [item])),
+    [data],
   );
 
   const openPalette = useCallback(() => {
@@ -72,8 +69,7 @@ export default function SearchPalette() {
     };
   }, [open]);
 
-  const normalizedIndex =
-    results.length === 0 ? 0 : activeIndex % results.length;
+  const normalizedIndex = results.length === 0 ? 0 : activeIndex % results.length;
   const activeResult = results[normalizedIndex];
 
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -161,9 +157,7 @@ export default function SearchPalette() {
                 aria-expanded="true"
                 aria-controls="devium-search-results"
                 aria-activedescendant={
-                  activeResult
-                    ? `devium-search-result-${normalizedIndex}`
-                    : undefined
+                  activeResult ? `devium-search-result-${normalizedIndex}` : undefined
                 }
                 className="h-14 w-full bg-transparent text-base text-zinc-100 outline-none placeholder:text-zinc-600"
               />
@@ -190,9 +184,7 @@ export default function SearchPalette() {
               )}
 
               {search.trim() && isLoading && results.length === 0 && (
-                <p className="px-3 py-10 text-center text-sm text-zinc-500">
-                  Searching…
-                </p>
+                <p className="px-3 py-10 text-center text-sm text-zinc-500">Searching…</p>
               )}
 
               {error && (
@@ -210,8 +202,7 @@ export default function SearchPalette() {
               {results.map((result, index) => {
                 const section = sectionFromUrl(result.url);
                 const crumbs = result.breadcrumbs?.filter(Boolean) ?? [];
-                const withoutRoot =
-                  crumbs[0]?.toLowerCase() === "docs" ? crumbs.slice(1) : crumbs;
+                const withoutRoot = crumbs[0]?.toLowerCase() === "docs" ? crumbs.slice(1) : crumbs;
                 const shownCrumbs =
                   withoutRoot[0]?.toLowerCase() === section.toLowerCase()
                     ? withoutRoot.slice(1)
@@ -239,9 +230,7 @@ export default function SearchPalette() {
                         <span className="truncate">{shownCrumbs.join(" / ")}</span>
                       )}
                     </div>
-                    <p className="mt-1 truncate text-sm text-zinc-100">
-                      {result.content}
-                    </p>
+                    <p className="mt-1 truncate text-sm text-zinc-100">{result.content}</p>
                   </Link>
                 );
               })}

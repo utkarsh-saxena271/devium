@@ -123,14 +123,14 @@ Content is compiled during install/development/build. New pages require a rebuil
 
 ### Baseline routes
 
-| Route | Implementation |
-| --- | --- |
-| `/devlogs` | `src/app/devlogs/page.tsx` landing page |
-| `/devlogs/[year]` | Dynamic import of `src/content/devlogs/[year].mdx` |
-| `/devlogs/[year]/[month]` | Dynamic import of `src/content/devlogs/[year]/[month].mdx` |
-| `/devlogs/[year]/[month]/[date]` | Dynamic import of dated MDX file |
-| `/learn` | `src/app/learn/page.tsx` landing page |
-| `/learn/[...slug]` | Dynamic import of nested MDX file |
+| Route                            | Implementation                                             |
+| -------------------------------- | ---------------------------------------------------------- |
+| `/devlogs`                       | `src/app/devlogs/page.tsx` landing page                    |
+| `/devlogs/[year]`                | Dynamic import of `src/content/devlogs/[year].mdx`         |
+| `/devlogs/[year]/[month]`        | Dynamic import of `src/content/devlogs/[year]/[month].mdx` |
+| `/devlogs/[year]/[month]/[date]` | Dynamic import of dated MDX file                           |
+| `/learn`                         | `src/app/learn/page.tsx` landing page                      |
+| `/learn/[...slug]`               | Dynamic import of nested MDX file                          |
 
 Current dynamic routes use:
 
@@ -141,13 +141,13 @@ Current dynamic routes use:
 
 ### Target routes
 
-| Route | Implementation |
-| --- | --- |
-| `/learn` | Existing landing page, unchanged |
-| `/learn/[...slug]` | `source.getPage(['learn', ...slug])`, render `page.data.body` |
-| `/devlogs` | Existing landing page, unchanged |
+| Route                | Implementation                                                  |
+| -------------------- | --------------------------------------------------------------- |
+| `/learn`             | Existing landing page, unchanged                                |
+| `/learn/[...slug]`   | `source.getPage(['learn', ...slug])`, render `page.data.body`   |
+| `/devlogs`           | Existing landing page, unchanged                                |
 | `/devlogs/[...slug]` | `source.getPage(['devlogs', ...slug])`, render `page.data.body` |
-| `/api/search` | Fumadocs `createFromSource()` endpoint |
+| `/api/search`        | Fumadocs `createFromSource()` endpoint                          |
 
 Each migrated catch-all route:
 
@@ -220,7 +220,7 @@ No content search existed.
 Search is headless and single-index:
 
 ```ts
-createFromSource(source, { language: "english" })
+createFromSource(source, { language: "english" });
 ```
 
 - `src/app/api/search/route.ts` exports the generated `GET` handler on the Node.js runtime.
@@ -249,7 +249,7 @@ Command palette behavior:
 `next.config.ts` wraps Next with `@next/mdx` and configures:
 
 ```ts
-rehypePlugins: [["rehype-pretty-code", { theme: "one-dark-pro" }]]
+rehypePlugins: [["rehype-pretty-code", { theme: "one-dark-pro" }]];
 ```
 
 `src/mdx-components.tsx` overrides:
@@ -323,3 +323,13 @@ Sitemap is generated from the filtered Fumadocs source:
 Status: both Learn and Devlogs URLs are generated from the filtered source. Devlogs includes year, month, and date pages; Learn includes its article pages. The old `index.mdx` files are no longer emitted as fake URLs, section-root duplicates are filtered out, and entries are sorted by URL.
 
 Article metadata comes from frontmatter instead of path-derived assumptions.
+
+## Formatting and pre-commit hooks
+
+- Prettier `3` formats code, config, README, and `docs/*.md` using `.prettierrc.json`.
+- `.prettierignore` protects `src/content/**`, `docs/updates/**`, generated output (`.next/`, `.source/`, etc.), `public/`, `package-lock.json`, `next-env.d.ts`, and gitignored `.github/modernize/` runtime hooks. Published article bodies and historical logs are never rewritten by the formatter.
+- `eslint-config-prettier/flat` is the last entry in `eslint.config.mjs`, disabling ESLint rules that conflict with Prettier. `eslint-plugin-prettier` and `lint-staged` are intentionally not used.
+- `npm run format` writes formatting, `npm run format:check` verifies it, and `npm run typecheck` runs `tsc --noEmit`.
+- Husky `9` installs hooks on local `npm install` via `prepare: "husky || true"`. The `|| true` guard keeps installs working in environments without `.git`.
+- `.husky/pre-commit` runs `npm run format:check`, `npm run lint`, and `npm run typecheck`. It does not run a production build on every commit.
+- Husky is a local guard only; there is no GitHub Actions CI workflow in this branch.

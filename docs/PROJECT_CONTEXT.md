@@ -29,7 +29,7 @@ Current stack:
 - `rehype-pretty-code` + `shiki` using the `one-dark-pro` theme
 - `lucide-react` and `react-icons` for icons
 - Vercel Analytics
-- ESLint `9`
+- ESLint `9`, Prettier `3`, `eslint-config-prettier`, and Husky `9`
 
 Legacy MDX packages (`@next/mdx`, `@mdx-js/loader`, and `@mdx-js/react`) were removed in Phase 8 after the migration was verified. The root `README.md` contains the public content authoring guide; `docs/ARCHITECTURE.md` contains the detailed content pipeline rules.
 
@@ -96,6 +96,9 @@ docs/                              Permanent project handoff documentation
 - Keep the current sticky navbar, banner, footer, mobile sidebars, and page transitions.
 - Do not modify secrets, environment variables, or deployment settings unless explicitly asked.
 - Do not discard or overwrite untracked user files such as `.agents/`, `AGENTS.md`, or `skills-lock.json`.
+- Prettier owns formatting; ESLint owns code rules; `eslint-config-prettier/flat` disables conflicting ESLint rules.
+- Never format `src/content/**` or `docs/updates/**`; published article bodies and historical logs stay untouched.
+- Husky's `pre-commit` hook checks `format:check`, `lint`, and `typecheck`. It is a local guard, not CI.
 
 ## Key architectural decisions
 
@@ -114,4 +117,4 @@ These decisions are settled and should not be revisited without a new user reque
 
 ## Current branch
 
-`devium-revamp`, created from `main`.
+`chore/husky-prettier`, created from `devium-revamp` for the Husky + Prettier tooling work. `devium-revamp` is pushed at `e699556` (10 commits ahead of `main`) and is not merged into `main` yet. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.

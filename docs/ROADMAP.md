@@ -2,23 +2,23 @@
 
 ## Current initiative
 
-Headless Fumadocs migration on branch `devium-revamp`.
+Husky + Prettier tooling on branch `chore/husky-prettier`, branched from `devium-revamp` and awaiting merge into `devium-revamp` before the launch-day merge into `main`.
 
-The goal is to improve content architecture, search, sidebars, metadata, and TOC while keeping the existing Devium UI and every public URL unchanged.
+The completed prior initiative was the headless Fumadocs migration on `devium-revamp`: better content architecture, search, sidebars, metadata, and TOC while keeping the existing Devium UI and every public URL unchanged.
 
 ## Work status
 
-| Phase | Status |
-| --- | --- |
-| Phase 0 — Documentation and handoff system | Completed |
+| Phase                                       | Status                 |
+| ------------------------------------------- | ---------------------- |
+| Phase 0 — Documentation and handoff system  | Completed              |
 | Phase 1 — Dependencies and MDX build plugin | Completed and verified |
-| Phase 2 — Frontmatter | Completed and verified |
-| Phase 3 — Source layer | Completed and verified |
-| Phase 4 — Learn migration | Completed and verified |
-| Phase 5 — Devlogs migration | Completed and verified |
-| Phase 6 — Search | Completed and verified |
-| Phase 7 — Table of contents | Completed and verified |
-| Phase 8 — Sitemap and cleanup | Completed and verified |
+| Phase 2 — Frontmatter                       | Completed and verified |
+| Phase 3 — Source layer                      | Completed and verified |
+| Phase 4 — Learn migration                   | Completed and verified |
+| Phase 5 — Devlogs migration                 | Completed and verified |
+| Phase 6 — Search                            | Completed and verified |
+| Phase 7 — Table of contents                 | Completed and verified |
+| Phase 8 — Sitemap and cleanup               | Completed and verified |
 
 ## Completed
 
@@ -148,18 +148,33 @@ Verification recorded in `docs/updates/2026-11-22.md`:
 - Updated `docs/README.md` to point to `docs/updates/2026-11-23.md` and to mark the migration as completed.
 - Created `docs/updates/2026-11-23.md` for this work session.
 
+### Tooling branch — Husky and Prettier (`chore/husky-prettier`)
+
+- Created `chore/husky-prettier` from `devium-revamp` at `e699556`.
+- Added `prettier`, `eslint-config-prettier`, `husky`, `.prettierrc.json`, `.prettierignore`, and `.husky/pre-commit`.
+- Added `format`, `format:check`, `typecheck`, and `prepare` scripts.
+- Added `eslint-config-prettier/flat` last in `eslint.config.mjs`, and ignored gitignored `.github/modernize/**` runtime hooks in ESLint and Prettier.
+- Reformatted 40 tracked source and docs files in a formatting-only commit; `src/content/**` and `docs/updates/**` were left untouched.
+- Documented the tooling in `README.md` and `docs/`.
+- Recorded 4 granular commits, authored by the repository's existing git identity with no AI co-author trailer; the branch is not pushed.
+
 ## In progress
 
-None. The headless Fumadocs migration is complete.
+None. Both the headless Fumadocs migration and the Husky + Prettier tooling are complete on their respective branches.
 
 ## Remaining planned phases
 
-None.
+None. Remaining work is merge/launch coordination:
+
+1. Merge `chore/husky-prettier` into `devium-revamp` (rebase first if `devium-revamp` receives new code changes).
+2. On launch day, merge `devium-revamp` into `main`.
+3. Optional: add GitHub Actions CI separately if checks need enforcement on GitHub.
 
 ## Known issues and remaining cleanup
 
 - `src/content/devlogs/2026/04/24.mdx` has body text saying `24 April, 2024`, while its path is under `2026/04`. Do not invent or rewrite content; preserve the body and derive metadata from the path unless the user decides otherwise.
-- All code work is complete; the branch is still uncommitted on `devium-revamp` and nothing has been pushed.
+- `devium-revamp` is pushed at `e699556` (10 commits ahead of `main`), `chore/husky-prettier` is local/unpushed, and `main` is still the live site until launch day.
+- Pre-existing `npm audit` warnings remain untouched.
 - User confirmed the command palette, revised TOC, scroll highlighting, restored rail pattern, anchor gap, and corrected images in the browser; HTML-level checks cover links, heading IDs, heading counts, styling, code blocks, triggers, and search API output.
 
 ## Verification checklist
@@ -167,8 +182,9 @@ None.
 Run and record after relevant phases:
 
 - `npm run build`
+- `npm run format:check`
 - `npm run lint`
-- `npx tsc --noEmit`
+- `npm run typecheck`
 - `/`
 - `/learn`
 - `/devlogs`

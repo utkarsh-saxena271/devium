@@ -2,6 +2,29 @@
 
 Chronological record of meaningful project changes. Always update this after verified work, and never remove historical entries.
 
+## 2026-12-29
+
+### Added
+
+- Branch `chore/husky-prettier` created from `devium-revamp` for formatting and pre-commit tooling.
+- `.prettierrc.json`, `.prettierignore`, and `.husky/pre-commit`.
+- Dev dependencies: `prettier`, `eslint-config-prettier`, and `husky`.
+- npm scripts: `format`, `format:check`, `typecheck`, and `prepare: "husky || true"`.
+- `docs/updates/2026-12-29.md` recording the tooling plan and implementation.
+
+### Changed
+
+- `eslint.config.mjs` adds `eslint-config-prettier/flat` last and ignores `.github/modernize/**`.
+- Reformatted 40 tracked source and docs files with Prettier in a separate formatting-only commit.
+- Updated `README.md`, `docs/README.md`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, and `docs/ROADMAP.md` to document formatting, hooks, and branch status.
+
+### Notes
+
+- `.prettierignore` excludes `src/content/**`, `docs/updates/**`, generated output, `public/`, `package-lock.json`, `next-env.d.ts`, and `.github/modernize/`.
+- No `eslint-plugin-prettier`, `lint-staged`, CI workflow, or pre-commit production build.
+- 4 granular commits on `chore/husky-prettier`, authored by `utkarsh-saxena271 <utkarshsaxena271@gmail.com>` with no AI co-author trailer; the branch is unpushed.
+- `format:check`, `lint`, `typecheck`, and direct execution of `.husky/pre-commit` passed.
+
 ## 2026-11-23
 
 ### Added

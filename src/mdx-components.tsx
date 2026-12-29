@@ -5,11 +5,11 @@
 // export function useMDXComponents(): MDXComponents {
 //   return components
 // }
-import type { MDXComponents } from 'mdx/types'
-import Image from 'next/image';
-import Link from 'next/link';
-import CopyButton from './components/CopyButton';
-import React from 'react';
+import type { MDXComponents } from "mdx/types";
+import Image from "next/image";
+import Link from "next/link";
+import CopyButton from "./components/CopyButton";
+import React from "react";
 
 type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & {
   node?: unknown;
@@ -20,7 +20,6 @@ function stripNode(props: HeadingProps): React.HTMLAttributes<HTMLHeadingElement
   void _node;
   return rest;
 }
-
 
 function extractText(node: React.ReactNode): string {
   if (typeof node === "string") return node;
@@ -40,20 +39,38 @@ function extractText(node: React.ReactNode): string {
 export function getMDXComponents(components: MDXComponents = {}): MDXComponents {
   return {
     h1: ({ children, className, ...props }: HeadingProps) => (
-      <h1 {...stripNode(props)} className={`text-5xl font-bold mt-8 mb-4 text-zinc-50 scroll-mt-24 ${className ?? ""}`}>{children}</h1>
+      <h1
+        {...stripNode(props)}
+        className={`text-5xl font-bold mt-8 mb-4 text-zinc-50 scroll-mt-24 ${className ?? ""}`}
+      >
+        {children}
+      </h1>
     ),
     h2: ({ children, className, ...props }: HeadingProps) => (
-      <h2 {...stripNode(props)} className={`text-4xl font-bold mt-6 mb-3 text-zinc-100 scroll-mt-24 ${className ?? ""}`}>{children}</h2>
+      <h2
+        {...stripNode(props)}
+        className={`text-4xl font-bold mt-6 mb-3 text-zinc-100 scroll-mt-24 ${className ?? ""}`}
+      >
+        {children}
+      </h2>
     ),
     h3: ({ children, className, ...props }: HeadingProps) => (
-      <h3 {...stripNode(props)} className={`text-3xl font-semibold mt-5 mb-2 text-zinc-200 scroll-mt-24 ${className ?? ""}`}>{children}</h3>
+      <h3
+        {...stripNode(props)}
+        className={`text-3xl font-semibold mt-5 mb-2 text-zinc-200 scroll-mt-24 ${className ?? ""}`}
+      >
+        {children}
+      </h3>
     ),
     h4: ({ children, className, ...props }: HeadingProps) => (
-      <h4 {...stripNode(props)} className={`text-2xl font-semibold mt-5 mb-2 text-zinc-200/80 scroll-mt-24 ${className ?? ""}`}>{children}</h4>
+      <h4
+        {...stripNode(props)}
+        className={`text-2xl font-semibold mt-5 mb-2 text-zinc-200/80 scroll-mt-24 ${className ?? ""}`}
+      >
+        {children}
+      </h4>
     ),
-    p: ({ children }) => (
-      <p className="text-base leading-relaxed mb-4 text-zinc-300">{children}</p>
-    ),
+    p: ({ children }) => <p className="text-base leading-relaxed mb-4 text-zinc-300">{children}</p>,
     code: ({ children, className }) => (
       <code
         className={`${className} block w-full bg-transparent text-sm text-zinc-100 font-mono leading-relaxed`}
@@ -76,13 +93,11 @@ export function getMDXComponents(components: MDXComponents = {}): MDXComponents 
     ul: ({ children }) => (
       <ul className="list-disc list-inside mb-4 text-slate-300 space-y-2">{children}</ul>
     ),
-    li: ({ children }) => (
-      <li className="ml-4">{children}</li>
-    ),
+    li: ({ children }) => <li className="ml-4">{children}</li>,
     Image,
     Link,
     ...components,
-  }
+  };
 }
 
 // Keep the Next.js MDX convention available for any remaining direct imports.
