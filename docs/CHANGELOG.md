@@ -22,8 +22,9 @@ Chronological record of meaningful project changes. Always update this after ver
 
 - `.prettierignore` excludes `src/content/**`, `docs/updates/**`, generated output, `public/`, `package-lock.json`, `next-env.d.ts`, and `.github/modernize/`.
 - No `eslint-plugin-prettier`, `lint-staged`, CI workflow, or pre-commit production build.
-- 4 granular commits on `chore/husky-prettier`, authored by `utkarsh-saxena271 <utkarshsaxena271@gmail.com>` with no AI co-author trailer; the branch is unpushed.
+- 4 granular commits on `chore/husky-prettier`, authored by `utkarsh-saxena271 <utkarshsaxena271@gmail.com>` with no AI co-author trailer; the branch was not pushed separately.
 - `format:check`, `lint`, `typecheck`, and direct execution of `.husky/pre-commit` passed.
+- Merged `chore/husky-prettier` into `devium-revamp` as `ff84357` (merge commit), preserving all 4 granular commits. Post-merge `format:check`, `lint`, and `typecheck` passed; the merge commit is not pushed.
 
 ## 2026-11-23
 

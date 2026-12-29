@@ -2,7 +2,7 @@
 
 ## Current initiative
 
-Husky + Prettier tooling on branch `chore/husky-prettier`, branched from `devium-revamp` and awaiting merge into `devium-revamp` before the launch-day merge into `main`.
+`devium-revamp` is the single launch-ready branch: the headless Fumadocs migration plus the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357`. Next step is the launch-day merge of `devium-revamp` into `main`.
 
 The completed prior initiative was the headless Fumadocs migration on `devium-revamp`: better content architecture, search, sidebars, metadata, and TOC while keeping the existing Devium UI and every public URL unchanged.
 
@@ -160,20 +160,20 @@ Verification recorded in `docs/updates/2026-11-22.md`:
 
 ## In progress
 
-None. Both the headless Fumadocs migration and the Husky + Prettier tooling are complete on their respective branches.
+None. Both the headless Fumadocs migration and the Husky + Prettier tooling are complete on `devium-revamp`.
 
 ## Remaining planned phases
 
-None. Remaining work is merge/launch coordination:
+None. Remaining work is launch coordination:
 
-1. Merge `chore/husky-prettier` into `devium-revamp` (rebase first if `devium-revamp` receives new code changes).
+1. Push the merge commit on `devium-revamp` when ready (`origin/devium-revamp` is still at `e699556`).
 2. On launch day, merge `devium-revamp` into `main`.
 3. Optional: add GitHub Actions CI separately if checks need enforcement on GitHub.
 
 ## Known issues and remaining cleanup
 
 - `src/content/devlogs/2026/04/24.mdx` has body text saying `24 April, 2024`, while its path is under `2026/04`. Do not invent or rewrite content; preserve the body and derive metadata from the path unless the user decides otherwise.
-- `devium-revamp` is pushed at `e699556` (10 commits ahead of `main`), `chore/husky-prettier` is local/unpushed, and `main` is still the live site until launch day.
+- `devium-revamp` is at `ff84357` locally (15 commits ahead of `main`) and unpushed since `e699556`; `main` is still the live site until launch day.
 - Pre-existing `npm audit` warnings remain untouched.
 - User confirmed the command palette, revised TOC, scroll highlighting, restored rail pattern, anchor gap, and corrected images in the browser; HTML-level checks cover links, heading IDs, heading counts, styling, code blocks, triggers, and search API output.
 

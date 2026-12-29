@@ -117,4 +117,4 @@ These decisions are settled and should not be revisited without a new user reque
 
 ## Current branch
 
-`chore/husky-prettier`, created from `devium-revamp` for the Husky + Prettier tooling work. `devium-revamp` is pushed at `e699556` (10 commits ahead of `main`) and is not merged into `main` yet. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.
+`devium-revamp`, now containing the 10 headless Fumadocs migration commits plus the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357` (15 commits ahead of `main`). `origin/devium-revamp` is still at `e699556`; the merge commit has not been pushed. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.

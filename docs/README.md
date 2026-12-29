@@ -65,7 +65,7 @@ If a check cannot be run, say so explicitly in the update log and `ROADMAP.md`.
 
 The completed initiative was the **headless Fumadocs content revamp** on branch `devium-revamp` (10 granular commits, pushed to `origin/devium-revamp`, not yet merged into `main`). The root `README.md` is the public-facing quick start and content authoring guide; this directory remains the detailed source of truth for agents.
 
-The active tooling initiative is **Husky + Prettier** on branch `chore/husky-prettier`, branched from `devium-revamp`. It is implemented and verified locally in 4 granular commits, unpushed, and awaiting merge into `devium-revamp` before the launch-day merge of `devium-revamp` into `main`.
+The active tooling initiative is **Husky + Prettier**, implemented on branch `chore/husky-prettier` in 4 granular commits and merged into `devium-revamp` in `ff84357`. `devium-revamp` is now 15 commits ahead of `main` and still unpushed after the merge; it is scheduled to merge into `main` on launch day.
 
 Settled constraints from that initiative:
 
