@@ -120,4 +120,4 @@ These decisions are settled and should not be revisited without a new user reque
 
 ## Current branch
 
-`feat/dynamic-og-images`, created from `devium-revamp` for dynamic share images. `devium-revamp` contains the 10 headless Fumadocs migration commits plus the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357` and docs commit `3eb8fc4`; `origin/devium-revamp` is still at `e699556`. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.
+`devium-revamp`, containing the 10 headless Fumadocs migration commits, the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357`, and dynamic OG images merged from `feat/dynamic-og-images` in `128a4a1` (21 commits ahead of `main`). `origin/devium-revamp` is still at `e699556`; the subsequent commits have not been pushed. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.

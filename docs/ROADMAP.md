@@ -2,7 +2,7 @@
 
 ## Current initiative
 
-Dynamic OG / Twitter share images on branch `feat/dynamic-og-images`, created from `devium-revamp`. Once merged into `devium-revamp`, the launch-ready branch contains the headless Fumadocs migration, Husky + Prettier tooling, and dynamic share cards. Next step after that is the launch-day merge of `devium-revamp` into `main`.
+`devium-revamp` is the single launch-ready branch: the headless Fumadocs migration, Husky + Prettier tooling, and dynamic OG / Twitter share cards merged from `feat/dynamic-og-images` in `128a4a1`. Next step is the launch-day merge of `devium-revamp` into `main`.
 
 The completed prior initiative was the headless Fumadocs migration on `devium-revamp`: better content architecture, search, sidebars, metadata, and TOC while keeping the existing Devium UI and every public URL unchanged.
 
@@ -168,21 +168,20 @@ Verification recorded in `docs/updates/2026-11-22.md`:
 
 ## In progress
 
-None. The headless Fumadocs migration, Husky + Prettier tooling, and dynamic OG images are all implemented and verified.
+None. The headless Fumadocs migration, Husky + Prettier tooling, and dynamic OG images are all implemented, merged into `devium-revamp`, and verified.
 
 ## Remaining planned phases
 
-None. Remaining work is merge/launch coordination:
+None. Remaining work is launch coordination:
 
-1. Merge `feat/dynamic-og-images` into `devium-revamp` when ready.
-2. Push `devium-revamp` when ready (`origin/devium-revamp` is still at `e699556`).
-3. On launch day, merge `devium-revamp` into `main`.
-4. Optional: add GitHub Actions CI separately if checks need enforcement on GitHub.
+1. Push `devium-revamp` when ready (`origin/devium-revamp` is still at `e699556`).
+2. On launch day, merge `devium-revamp` into `main`.
+3. Optional: add GitHub Actions CI separately if checks need enforcement on GitHub.
 
 ## Known issues and remaining cleanup
 
 - `src/content/devlogs/2026/04/24.mdx` has body text saying `24 April, 2024`, while its path is under `2026/04`. Do not invent or rewrite content; preserve the body and derive metadata from the path unless the user decides otherwise.
-- `devium-revamp` is at `3eb8fc4` locally (16 commits ahead of `main`) and unpushed since `e699556`; `feat/dynamic-og-images` is local/unpushed; `main` is still the live site until launch day.
+- `devium-revamp` is at `128a4a1` locally (21 commits ahead of `main`) and unpushed since `e699556`; `main` is still the live site until launch day.
 - Pre-existing `npm audit` warnings remain untouched.
 - User confirmed the command palette, revised TOC, scroll highlighting, restored rail pattern, anchor gap, and corrected images in the browser; HTML-level checks cover links, heading IDs, heading counts, styling, code blocks, triggers, and search API output.
 

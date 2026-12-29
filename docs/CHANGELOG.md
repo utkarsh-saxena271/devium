@@ -45,6 +45,7 @@ Chronological record of meaningful project changes. Always update this after ver
 - No new dependencies; `next/og` is built into Next.js 16.1.1.
 - 4 granular commits on `feat/dynamic-og-images`, authored by `utkarsh-saxena271 <utkarshsaxena271@gmail.com>` with no AI co-author trailer; unpushed.
 - `format:check`, `lint`, `typecheck`, `build`, meta-tag checks, and 1200×630 PNG responses all passed.
+- Merged `feat/dynamic-og-images` into `devium-revamp` as `128a4a1` (merge commit), preserving all 4 granular commits. Post-merge `format:check`, `lint`, and `typecheck` passed; not pushed.
 
 ## 2026-11-23
 
