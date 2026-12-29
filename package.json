@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "postinstall": "fumadocs-mdx postinstall"
+    "postinstall": "fumadocs-mdx postinstall",
+    "prepare": "husky || true"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -36,6 +37,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
     "prettier": "^3.10.3",
     "tailwindcss": "^4",
     "typescript": "^5.9.3"
