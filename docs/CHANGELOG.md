@@ -2,6 +2,20 @@
 
 Chronological record of meaningful project changes. Always update this after verified work, and never remove historical entries.
 
+## 2027-01-01
+
+### Changed
+
+- `src/content/devlogs/meta.json` now orders year folders newest-first: `"pages": ["2027", "2026"]`.
+- Root `README.md` documents the newest-first year convention for adding future years.
+- `docs/README.md` now points to `docs/updates/2027-01-01.md` as the latest dated update.
+
+### Notes
+
+- No 2027 content folder was created; no placeholder content was added.
+- Build passed with the upcoming `2027` entry listed before the folder exists; 48 static pages generated as before.
+- `format:check`, `lint`, and `typecheck` passed.
+
 ## 2026-12-29
 
 ### Added

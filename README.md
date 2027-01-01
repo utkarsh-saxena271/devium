@@ -152,11 +152,11 @@ The root `src/content/devlogs/meta.json` lists only the year folders:
 ```json
 {
   "title": "Devlogs",
-  "pages": ["2026"]
+  "pages": ["2027", "2026"]
 }
 ```
 
-When adding a new year, add its folder, `index.mdx`, and `meta.json`, then add the year to the root `pages` array.
+Years are ordered newest-first by that `pages` array. When adding a new year, add its folder, `index.mdx`, and `meta.json`, then prepend the year to the root `pages` array.
 
 ### Frontmatter
 

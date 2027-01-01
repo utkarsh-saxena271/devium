@@ -181,7 +181,8 @@ None. Remaining work is launch coordination:
 ## Known issues and remaining cleanup
 
 - `src/content/devlogs/2026/04/24.mdx` has body text saying `24 April, 2024`, while its path is under `2026/04`. Do not invent or rewrite content; preserve the body and derive metadata from the path unless the user decides otherwise.
-- `devium-revamp` is at `128a4a1` locally (21 commits ahead of `main`) and unpushed since `e699556`; `main` is still the live site until launch day.
+- `devium-revamp` has additional local commits beyond `e699556` and is unpushed since `e699556`; `main` is still the live site until launch day.
+- Root `src/content/devlogs/meta.json` now lists `["2027", "2026"]` (newest-first) while `2027/` does not exist yet; the build passes and `2027` will appear above `2026` once its folder and `index.mdx` are added.
 - Pre-existing `npm audit` warnings remain untouched.
 - User confirmed the command palette, revised TOC, scroll highlighting, restored rail pattern, anchor gap, and corrected images in the browser; HTML-level checks cover links, heading IDs, heading counts, styling, code blocks, triggers, and search API output.
 

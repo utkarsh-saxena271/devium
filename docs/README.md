@@ -20,7 +20,7 @@ Read these files before starting any task:
 3. `docs/ARCHITECTURE.md`
 4. `docs/ROADMAP.md`
 5. `docs/CHANGELOG.md`
-6. The latest dated file in `docs/updates/` (currently `docs/updates/2026-12-29.md`)
+6. The latest dated file in `docs/updates/` (currently `docs/updates/2027-01-01.md`)
 
 Then inspect the relevant source files. Do not rely on memory from a previous session.
 
