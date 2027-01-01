@@ -1,0 +1,18 @@
+# Generated and installed output
+.github/modernize/
+.next/
+.source/
+out/
+build/
+coverage/
+.vercel/
+node_modules/
+next-env.d.ts
+
+# Lockfile and static assets
+package-lock.json
+public/
+
+# Preserve published content bodies and historical work logs
+src/content/**
+docs/updates/**

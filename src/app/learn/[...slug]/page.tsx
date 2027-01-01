@@ -1,71 +1,80 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getMDXComponents } from "@/mdx-components";
+import TableOfContents from "@/components/TableOfContents";
+import { getSectionPage, getSectionParams } from "@/lib/content/source";
+import { getArticleToc } from "@/lib/content/toc";
+import { LEARN_SECTION } from "@/lib/content/types";
+
 interface PageProps {
   params: Promise<{
-    slug:string[]
-  }>
+    slug: string[];
+  }>;
 }
-import { notFound } from "next/navigation";
-import path from "path";
-import fs from 'fs'
-
 
 export const runtime = "nodejs";
-// export const dynamic = "force-dynamic"
-export const revalidate = 3600; //ISR
+export const dynamicParams = false;
 
-export default async function Page({ 
-    params 
-}: PageProps) {
-    const { slug } = await params;
-    const filepath = slug.join('/');
-
-    try {
-        const { default: Post } = await import(`@/content/learn/${filepath}.mdx`);
-
-        return (
-            <article className="px-6 py-12 max-w-5xl mx-auto">
-                <Post />
-            </article>
-        );
-    } catch (e) {
-        console.log(e)
-        notFound();
-    }
+function getLearnPage(slug: string[]) {
+  return getSectionPage(LEARN_SECTION, slug);
 }
 
-
-export const dynamicParams = true
-
-
-
-function getAllMdxFiles(dirPath: string, arrayOfFiles: string[][] = [], baseDir: string = "") {
-    const files = fs.readdirSync(dirPath);
-
-    files.forEach(function(file) {
-        const fullPath = path.join(dirPath, file);
-        if (fs.statSync(fullPath).isDirectory()) {
-            getAllMdxFiles(fullPath, arrayOfFiles, baseDir);
-        } else if (file.endsWith(".mdx")) {
-            // Get the relative path from the base directory
-            const relativePath = path.relative(baseDir, fullPath);
-            // Remove .mdx and split into an array (e.g., "react/hooks" -> ["react", "hooks"])
-            const slugArray = relativePath.replace(/\.mdx$/, "").split(path.sep);
-            arrayOfFiles.push(slugArray);
-        }
-    });
-
-    return arrayOfFiles;
+export function generateStaticParams() {
+  return getSectionParams(LEARN_SECTION);
 }
 
-export async function generateStaticParams() {
-    const contentDir = path.join(process.cwd(), "src/content/learn");
-    
-    if (!fs.existsSync(contentDir)) return [];
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const page = getLearnPage(slug);
 
-    const allSlugs = getAllMdxFiles(contentDir, [], contentDir);
+  if (!page) return {};
 
-    // To keep build times fast, we only pre-render the first 20 files
-    // The rest will be handled by ISR on-demand
-    return allSlugs.slice(0, 20).map((slug) => ({
-        slug: slug,
-    }));
+  const { title, description, tags } = page.data;
+
+  const url = page.url;
+  const ogImage = `/api/og?section=learn&slug=${encodeURIComponent(slug.join("/"))}`;
+
+  return {
+    title,
+    description,
+    keywords: tags,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} | Devium`,
+      description,
+      url,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Devium`,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
+export default async function Page({ params }: PageProps) {
+  const { slug } = await params;
+  const page = getLearnPage(slug);
+
+  if (!page) notFound();
+
+  const MDX = page.data.body;
+  const toc = getArticleToc(page.data.toc);
+  const showToc = toc.length > 0;
+
+  return (
+    <div
+      className={`px-6 py-12 max-w-5xl mx-auto ${
+        showToc ? "xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-x-12" : ""
+      }`}
+    >
+      <article className="min-w-0">
+        <MDX components={getMDXComponents()} />
+      </article>
+      {showToc && <TableOfContents items={toc} />}
+    </div>
+  );
 }

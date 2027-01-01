@@ -1,15 +1,13 @@
 import Link from "next/link";
 import NavLinks from "./NavLinks";
-
-
+import SearchPalette from "./Search/SearchPalette";
 
 // fetch GitHub stars (server-side)
 const getGithubStars = async () => {
   try {
-    const res = await fetch(
-      "https://api.github.com/repos/utkarsh-saxena271/devium",
-      { next: { revalidate: 3600 } }
-    );
+    const res = await fetch("https://api.github.com/repos/utkarsh-saxena271/devium", {
+      next: { revalidate: 3600 },
+    });
     if (!res.ok) return 0;
     const data = await res.json();
     return data.stargazers_count ?? 0;
@@ -18,19 +16,24 @@ const getGithubStars = async () => {
   }
 };
 
-
-export default async function Navbar(){
-   const stars = await getGithubStars();
-
+export default async function Navbar() {
+  const stars = await getGithubStars();
 
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-3 border-b border-b-zinc-400/40 backdrop-blur-lg">
-      <Link href='/' className="cursor-pointer text-3xl font-thin tracking-wide text-white hover:text-zinc-400 text-shadow-zinc-300/40 text-shadow-xs">Devium</Link>
-      <NavLinks stars = {stars}/>
+      <Link
+        href="/"
+        className="cursor-pointer text-3xl font-thin tracking-wide text-white hover:text-zinc-400 text-shadow-zinc-300/40 text-shadow-xs"
+      >
+        Devium
+      </Link>
+      <div className="flex items-center gap-3 sm:gap-5">
+        <SearchPalette />
+        <NavLinks stars={stars} />
+      </div>
     </nav>
   );
-};
-
+}
 
 // import { Roboto, Montserrat } from "next/font/google";
 // import Link from "next/link";

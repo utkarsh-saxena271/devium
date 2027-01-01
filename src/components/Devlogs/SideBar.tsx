@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useMemo } from "react";
 import { ChevronRight, Menu, X, FileText } from "lucide-react";
-import type { DevlogsTree } from "@/lib/devlogs";
+import type { DevlogsTree } from "@/lib/content/types";
 
 interface SideBarProps {
   tree: DevlogsTree;
@@ -45,7 +45,7 @@ function SidebarContent({
           return (
             <div key={year} className="space-y-1">
               {/* YEAR ROW: Toggles and Navigates simultaneously */}
-              <div 
+              <div
                 onClick={() => toggle(year)}
                 className="flex items-center group cursor-pointer hover:bg-zinc-900 rounded-md transition-colors"
               >
@@ -76,7 +76,7 @@ function SidebarContent({
                     return (
                       <div key={month} className="space-y-1">
                         {/* MONTH ROW: Toggles and Navigates simultaneously */}
-                        <div 
+                        <div
                           onClick={() => toggle(key)}
                           className="flex items-center group cursor-pointer hover:bg-zinc-900 rounded-md transition-colors"
                         >
@@ -118,7 +118,9 @@ function SidebarContent({
                                   <FileText
                                     size={14}
                                     className={`shrink-0 ${
-                                      active ? "text-zinc-900" : "text-zinc-600 group-hover/item:text-zinc-400"
+                                      active
+                                        ? "text-zinc-900"
+                                        : "text-zinc-600 group-hover/item:text-zinc-400"
                                     }`}
                                   />
                                   <span className="truncate min-w-0">{label}</span>
@@ -138,10 +140,19 @@ function SidebarContent({
       </div>
 
       <style jsx global>{`
-        .custom-sidebar-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .custom-sidebar-scrollbar::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+          background: #27272a;
+          border-radius: 10px;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #3f3f46;
+        }
       `}</style>
     </div>
   );
@@ -185,21 +196,38 @@ export default function SideBar({ tree }: SideBarProps) {
       </button>
 
       {isOpen && (
-        <div onClick={() => setIsOpen(false)} className="fixed inset-0 bg-black/60 backdrop-blur-sm md:hidden z-40" />
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm md:hidden z-40"
+        />
       )}
 
-      <aside className={`fixed left-0 top-0 h-full w-72 bg-zinc-900 border-r border-zinc-800 z-50 transform transition-transform duration-300 md:hidden flex flex-col ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside
+        className={`fixed left-0 top-0 h-full w-72 bg-zinc-900 border-r border-zinc-800 z-50 transform transition-transform duration-300 md:hidden flex flex-col ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
         <div className="flex justify-between items-center p-5 border-b border-zinc-800 shrink-0">
-          <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">Devlogs</span>
-          <button onClick={() => setIsOpen(false)} className="text-zinc-500 hover:text-white"><X size={20} /></button>
+          <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+            Devlogs
+          </span>
+          <button onClick={() => setIsOpen(false)} className="text-zinc-500 hover:text-white">
+            <X size={20} />
+          </button>
         </div>
         <div className="flex-1 overflow-hidden">
-          <SidebarContent tree={tree} expanded={expanded} toggle={toggle} pathname={pathname} onNavigate={() => setIsOpen(false)} />
+          <SidebarContent
+            tree={tree}
+            expanded={expanded}
+            toggle={toggle}
+            pathname={pathname}
+            onNavigate={() => setIsOpen(false)}
+          />
         </div>
       </aside>
 
       <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-zinc-950 border-r border-zinc-800 overflow-hidden">
-        <div className="p-6 shrink-0 text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">Navigation</div>
+        <div className="p-6 shrink-0 text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+          Navigation
+        </div>
         <div className="flex-1 overflow-hidden">
           <SidebarContent tree={tree} expanded={expanded} toggle={toggle} pathname={pathname} />
         </div>
@@ -213,7 +241,7 @@ export default function SideBar({ tree }: SideBarProps) {
 // import { usePathname } from "next/navigation";
 // import { useState, useMemo } from "react";
 // import { ChevronRight, Menu, X, FileText } from "lucide-react";
-// import type { DevlogsTree } from "@/lib/devlogs";
+// import type { DevlogsTree } from "@/lib/content/types";
 
 // interface SideBarProps {
 //   tree: DevlogsTree;

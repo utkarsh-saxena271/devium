@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useMemo } from "react";
 import { ChevronRight, Menu, X, FileText } from "lucide-react";
-import type { LearnNode } from "@/lib/learn";
+import type { LearnNode } from "@/lib/content/types";
 
 interface SideBarProps {
   tree: LearnNode[];
@@ -28,7 +28,6 @@ interface SideBarProps {
 //   const isOpen = expanded[node.path];
 //   const fullPath = `/learn/${node.path}`;
 //   const active = pathname === fullPath;
-  
 
 //   if (node.type === "file") {
 //     return (
@@ -135,7 +134,7 @@ function SidebarItem({
           CHANGED: Moved onClick to this div and made it a button-like interaction 
           for better UX. Added hover effects to the entire row.
       */}
-      <div 
+      <div
         onClick={() => toggle(node.path)}
         className="flex items-center group cursor-pointer hover:bg-zinc-800/50 rounded-md transition-colors pr-2"
       >
@@ -175,13 +174,13 @@ function SidebarItem({
 export default function SideBar({ tree }: SideBarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  
+
   const [manualToggles, setManualToggles] = useState<Record<string, boolean>>({});
 
   const expanded = useMemo(() => {
     const parts = pathname.split("/").filter(Boolean);
     const obj: Record<string, boolean> = { ...manualToggles };
-    
+
     let currentPath = "";
     for (let i = 1; i < parts.length; i++) {
       currentPath = currentPath ? `${currentPath}/${parts[i]}` : parts[i];
@@ -223,10 +222,19 @@ export default function SideBar({ tree }: SideBarProps) {
       </div>
 
       <style jsx global>{`
-        .custom-sidebar-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
-        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .custom-sidebar-scrollbar::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+          background: #27272a;
+          border-radius: 10px;
+        }
+        .custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #3f3f46;
+        }
       `}</style>
     </div>
   );
@@ -248,7 +256,9 @@ export default function SideBar({ tree }: SideBarProps) {
       )}
 
       {/* FIXED: translate-x classes below */}
-      <aside className={`fixed left-0 top-0 h-full w-72 bg-zinc-900 border-r border-zinc-800 z-50 transform transition-transform duration-300 md:hidden ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside
+        className={`fixed left-0 top-0 h-full w-72 bg-zinc-900 border-r border-zinc-800 z-50 transform transition-transform duration-300 md:hidden ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
         <div className="flex justify-between items-center p-5 border-b border-zinc-800">
           <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">Learn</span>
           <button onClick={() => setIsOpen(false)} className="text-zinc-500 hover:text-white">
@@ -259,7 +269,9 @@ export default function SideBar({ tree }: SideBarProps) {
       </aside>
 
       <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-zinc-950 border-r border-zinc-800 overflow-hidden">
-        <div className="p-6 shrink-0 text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">Navigation</div>
+        <div className="p-6 shrink-0 text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+          Navigation
+        </div>
         <div className="flex-1 overflow-hidden">{sidebarContent}</div>
       </aside>
     </>

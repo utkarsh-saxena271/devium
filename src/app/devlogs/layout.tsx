@@ -1,14 +1,14 @@
-import SideBar from "@/components/Devlogs/SideBar"
-import DevlogsPageTransition from "@/components/Devlogs/DevlogsPageTransition"
-import { getDevlogsTree } from "@/lib/devlogs"
-import { Metadata } from "next"
+import SideBar from "@/components/Devlogs/SideBar";
+import DevlogsPageTransition from "@/components/Devlogs/DevlogsPageTransition";
+import { getDevlogsTreeFromSource } from "@/lib/content/navigation";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Devium | Devlogs",
-}
+};
 
 export default function DevlogsLayout({ children }: { children: React.ReactNode }) {
-  const tree = getDevlogsTree()
+  const tree = getDevlogsTreeFromSource();
 
   return (
     <div className="min-h-screen w-screen bg-zinc-900 flex">
@@ -17,5 +17,5 @@ export default function DevlogsLayout({ children }: { children: React.ReactNode 
         <DevlogsPageTransition>{children}</DevlogsPageTransition>
       </main>
     </div>
-  )
+  );
 }

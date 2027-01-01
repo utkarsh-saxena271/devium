@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 function Skeleton() {
   return (
@@ -35,34 +35,34 @@ function Skeleton() {
         ))}
       </div>
     </article>
-  )
+  );
 }
 
 function isDevlogDateLink(href: string) {
-  const parts = href.split("/").filter(Boolean)
-  return parts[0] === "devlogs" && parts.length === 4
+  const parts = href.split("/").filter(Boolean);
+  return parts[0] === "devlogs" && parts.length === 4;
 }
 
 export default function DevlogsPageTransition({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
-  const [showSkeleton, setShowSkeleton] = useState(false)
-  const [prevPathname, setPrevPathname] = useState(pathname)
+  const pathname = usePathname();
+  const [showSkeleton, setShowSkeleton] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
   if (pathname !== prevPathname) {
-    setPrevPathname(pathname)
-    setShowSkeleton(false)
+    setPrevPathname(pathname);
+    setShowSkeleton(false);
   }
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      const target = (e.target as Element).closest("a")
-      if (!target) return
-      const href = target.getAttribute("href")
-      if (href && isDevlogDateLink(href)) setShowSkeleton(true)
-    }
-    document.addEventListener("click", handleClick)
-    return () => document.removeEventListener("click", handleClick)
-  }, [])
+      const target = (e.target as Element).closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (href && isDevlogDateLink(href)) setShowSkeleton(true);
+    };
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
 
-  if (showSkeleton) return <Skeleton />
-  return <>{children}</>
+  if (showSkeleton) return <Skeleton />;
+  return <>{children}</>;
 }
