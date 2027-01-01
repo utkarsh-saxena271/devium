@@ -174,14 +174,14 @@ None. The headless Fumadocs migration, Husky + Prettier tooling, and dynamic OG 
 
 None. Remaining work is launch coordination:
 
-1. Push `devium-revamp` when ready (`origin/devium-revamp` is still at `e699556`).
+1. Push `devium-revamp` — done (`origin/devium-revamp` matches local at `e18e473`, 24 commits ahead of `main`).
 2. On launch day, merge `devium-revamp` into `main`.
 3. Optional: add GitHub Actions CI separately if checks need enforcement on GitHub.
 
 ## Known issues and remaining cleanup
 
 - `src/content/devlogs/2026/04/24.mdx` has body text saying `24 April, 2024`, while its path is under `2026/04`. Do not invent or rewrite content; preserve the body and derive metadata from the path unless the user decides otherwise.
-- `devium-revamp` has additional local commits beyond `e699556` and is unpushed since `e699556`; `main` is still the live site until launch day.
+- `devium-revamp` is pushed to `origin/devium-revamp` at `e18e473` (24 commits ahead of `main`); `main` is still the live site until launch day.
 - Root `src/content/devlogs/meta.json` now lists `["2027", "2026"]` (newest-first) while `2027/` does not exist yet; the build passes and `2027` will appear above `2026` once its folder and `index.mdx` are added.
 - Pre-existing `npm audit` warnings remain untouched.
 - User confirmed the command palette, revised TOC, scroll highlighting, restored rail pattern, anchor gap, and corrected images in the browser; HTML-level checks cover links, heading IDs, heading counts, styling, code blocks, triggers, and search API output.

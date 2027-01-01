@@ -15,6 +15,8 @@ Chronological record of meaningful project changes. Always update this after ver
 - No 2027 content folder was created; no placeholder content was added.
 - Build passed with the upcoming `2027` entry listed before the folder exists; 48 static pages generated as before.
 - `format:check`, `lint`, and `typecheck` passed.
+- Final end-to-end verification passed (production routes, metadata, search, sitemap, OG images, 404, pre-commit hook); a stale `.next` Turbopack font cache caused one transient build failure and was cleared with `rm -rf .next && npm run build`.
+- On the user's explicit command, `devium-revamp` was pushed to `origin/devium-revamp` at `e18e473` (24 commits ahead of `main`, upstream tracking set). `main` remains untouched until launch day.
 
 ## 2026-12-29
 

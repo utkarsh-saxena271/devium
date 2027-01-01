@@ -67,7 +67,7 @@ The completed initiative was the **headless Fumadocs content revamp** on branch 
 
 The active tooling initiative is **Husky + Prettier**, implemented on branch `chore/husky-prettier` in 4 granular commits and merged into `devium-revamp` in `ff84357`. `devium-revamp` is scheduled to merge into `main` on launch day.
 
-The current feature initiative is **dynamic OG / Twitter share images**, implemented on branch `feat/dynamic-og-images` in 4 granular commits and merged into `devium-revamp` in `128a4a1`. It uses a single `/api/og` route backed by the Fumadocs source and a shared `src/lib/og.tsx` renderer. `devium-revamp` is now 21 commits ahead of `main`, unpushed since `e699556`, and scheduled to merge into `main` on launch day.
+The current feature initiative is **dynamic OG / Twitter share images**, implemented on branch `feat/dynamic-og-images` in 4 granular commits and merged into `devium-revamp` in `128a4a1`. It uses a single `/api/og` route backed by the Fumadocs source and a shared `src/lib/og.tsx` renderer. `devium-revamp` is now pushed to `origin/devium-revamp` (24 commits ahead of `main`, tip `e18e473`) and scheduled to merge into `main` on launch day.
 
 Settled constraints from that initiative:
 

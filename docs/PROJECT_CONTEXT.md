@@ -120,4 +120,4 @@ These decisions are settled and should not be revisited without a new user reque
 
 ## Current branch
 
-`devium-revamp`, containing the 10 headless Fumadocs migration commits, the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357`, and dynamic OG images merged from `feat/dynamic-og-images` in `128a4a1` (21 commits ahead of `main`). `origin/devium-revamp` is still at `e699556`; the subsequent commits have not been pushed. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.
+`devium-revamp`, containing the 10 headless Fumadocs migration commits, the Husky + Prettier tooling merged from `chore/husky-prettier` in `ff84357`, and dynamic OG images merged from `feat/dynamic-og-images` in `128a4a1` (24 commits ahead of `main`, tip `e18e473`). `origin/devium-revamp` now matches local `devium-revamp`. `main` remains the live site; `devium-revamp` is scheduled to merge into `main` on launch day.
