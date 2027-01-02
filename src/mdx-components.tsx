@@ -7,7 +7,7 @@
 // }
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
 import CopyButton from "./components/CopyButton";
 import React from "react";
 
@@ -34,6 +34,41 @@ function extractText(node: React.ReactNode): string {
   }
 
   return "";
+}
+
+type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href?: string;
+  node?: unknown;
+};
+
+const linkClassName =
+  "font-medium text-zinc-100 underline decoration-zinc-500 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-300";
+
+function MdxLink({ href = "", className, children, node: _node, ...props }: LinkProps) {
+  void _node;
+  const classes = `${linkClassName} ${className ?? ""}`.trim();
+  const isInternal = href.startsWith("/") || href.startsWith("#");
+
+  if (isInternal) {
+    return (
+      <NextLink href={href} className={classes} {...props}>
+        {children}
+      </NextLink>
+    );
+  }
+
+  const isExternal = href.startsWith("http://") || href.startsWith("https://");
+
+  return (
+    <a
+      href={href}
+      className={classes}
+      {...(isExternal ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+      {...props}
+    >
+      {children}
+    </a>
+  );
 }
 
 export function getMDXComponents(components: MDXComponents = {}): MDXComponents {
@@ -94,8 +129,9 @@ export function getMDXComponents(components: MDXComponents = {}): MDXComponents 
       <ul className="list-disc list-inside mb-4 text-slate-300 space-y-2">{children}</ul>
     ),
     li: ({ children }) => <li className="ml-4">{children}</li>,
+    a: MdxLink,
     Image,
-    Link,
+    Link: MdxLink,
     ...components,
   };
 }
